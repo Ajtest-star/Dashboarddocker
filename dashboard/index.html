@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #111; color: #0f0; }
+        .card { border: 1px solid #0f0; padding: 10px; margin: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>🚀 Server Dashboard</h1>
+
+<div class="card" id="hostname"></div>
+<div class="card" id="uptime"></div>
+<div class="card" id="cpu"></div>
+<div class="card" id="memory"></div>
+<div class="card" id="disk"></div>
+<div class="card" id="topcpu"></div>
+<div class="card" id="topmem"></div>
+
+<script>
+async function loadData() {
+    const res = await fetch('/api/system');
+    const data = await res.json();
+
+    document.getElementById('hostname').innerText = "Host: " + data.hostname;
+    document.getElementById('uptime').innerText = "Uptime: " + data.uptime;
+    document.getElementById('cpu').innerText = "Load: " + data.cpu_load;
+    document.getElementById('memory').innerText = "Memory: " + data.memory;
+    document.getElementById('disk').innerText = "Disk: " + data.disk;
+    document.getElementById('topcpu').innerText = "Top CPU: " + data.top_cpu;
+    document.getElementById('topmem').innerText = "Top MEM: " + data.top_mem;
+}
+
+setInterval(loadData, 3000);
+loadData();
+</script>
+
+</body>
+</html>
